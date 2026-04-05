@@ -38,7 +38,8 @@ first-order atnos-eff operations.
 ```
 heftisca/
 ├── core/       HFunctor, Hefty[H,A], elaborate, :|: coproduct
-└── effects/    Catch, Local, WriterListen, Throw  (+ test suites)
+├── effects/    Catch, Local, WriterListen, Throw  (+ test suites)
+└── lang/       Tree-walking interpreter for a Scala-like toy language → lang/README.md
 ```
 
 ### Dependencies
@@ -47,6 +48,7 @@ heftisca/
 |-----------|-------------------------|
 | `core`    | eff-core, cats-core     |
 | `effects` | core + eff-{either,reader,writer,state} |
+| `lang`    | effects                 |
 
 ---
 
@@ -54,6 +56,7 @@ heftisca/
 
 ```sh
 mill effects.test    # Catch, Local, WriterListen, MultiShot tests
+mill lang.test       # lang module (toy language interpreter) tests
 ```
 
 ### Catch + Throw via coproduct
@@ -178,6 +181,15 @@ sendInr[H1, H2, A](op)                            // inject right
 
 ---
 
+## lang — Scala-like toy language interpreter
+
+`lang/` is a tree-walking interpreter for a Scala-like toy language, built as a worked example of Hefty Algebras.  
+Control structures that take sub-computations as arguments — while, break/continue, var scopes, try-catch-finally, return —  
+are each expressed as a higher-order effect, demonstrating modular composition.  
+See [lang/README.md](lang/README.md) for details.
+
+---
+
 ## Building
 
 Requires [Mill](https://mill-build.org) 1.1.5 and Java 11+.
@@ -186,6 +198,7 @@ Requires [Mill](https://mill-build.org) 1.1.5 and Java 11+.
 mill core.compile
 mill effects.compile
 mill effects.test
+mill lang.test
 ```
 
 ---

@@ -34,3 +34,15 @@ object effects extends HeftiscaModule:
       mvn"org.scalatest::scalatest:3.2.19",
       mvn"org.atnos::eff-choose:$atnosVersion",
     )
+
+object lang extends HeftiscaModule:
+  def moduleDeps = Seq(effects)
+
+  object `macro` extends HeftiscaModule:
+    def moduleDeps = Seq(lang)
+
+  object test extends ScalaTests with TestModule.ScalaTest:
+    override def moduleDeps = Seq(lang.`macro`)
+    def mvnDeps = Seq(
+      mvn"org.scalatest::scalatest:3.2.19"
+    )
