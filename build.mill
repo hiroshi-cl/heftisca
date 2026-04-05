@@ -1,0 +1,36 @@
+//| mill-version: 1.1.5
+import mill._, scalalib._
+
+val scala3Version = "3.3.7"
+val atnosVersion  = "8.0.0"
+val catsVersion   = "2.13.0"
+
+trait HeftiscaModule extends ScalaModule:
+  def scalaVersion = scala3Version
+  def scalacOptions = Seq("-deprecation", "-feature")
+
+object core extends HeftiscaModule:
+  def mvnDeps = Seq(
+    mvn"org.atnos::eff-core:$atnosVersion",
+    mvn"org.typelevel::cats-core:$catsVersion",
+  )
+
+  object test extends ScalaTests with TestModule.ScalaTest:
+    def mvnDeps = Seq(
+      mvn"org.scalatest::scalatest:3.2.19"
+    )
+
+object effects extends HeftiscaModule:
+  def moduleDeps = Seq(core)
+  def mvnDeps = Seq(
+    mvn"org.atnos::eff-either:$atnosVersion",
+    mvn"org.atnos::eff-reader:$atnosVersion",
+    mvn"org.atnos::eff-writer:$atnosVersion",
+    mvn"org.atnos::eff-state:$atnosVersion",
+  )
+
+  object test extends ScalaTests with TestModule.ScalaTest:
+    def mvnDeps = Seq(
+      mvn"org.scalatest::scalatest:3.2.19",
+      mvn"org.atnos::eff-choose:$atnosVersion",
+    )
